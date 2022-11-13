@@ -18,9 +18,16 @@ Scroll down to see the list of options available, along with images and examples
 These options can be set anywhere, and do not require the Neovim Qt runtime. You can set these options from `init.vim`.
 
 ### guicursor
+Configure the cursor style (shape, color, blinking) for each mode. For more information see `:help guicursor`.
+
 ### guifont
+See `:help guifont`. 
+
 ### guifontwide
+Set fonts to use for double-width characters (the first font that can be loaded is used). See `:help guifontwide`.
+
 ### linespace
+Set number of pixel lines inserted between characters. See `:help linespace`.
 
 ## NeovimQt Specific Options
 These options are specific to Neovim Qt. The options cannot be set from `init.vim`, they must be set
@@ -92,7 +99,7 @@ l   - light weight
 i   - italic
 ```
 
-To view the active font, call `:GuiFont` with no arguments.  
+To view the active font, call `:GuiFont` with no arguments. This setting can also be configured in `init.vim` via `:set guifont=...`.
 
 ### GuiLinespace
 Adds additional space between rows of text in NeovimQt.
@@ -129,7 +136,7 @@ This option may also alleviate text-clipping on some italic fonts. See [Issue 15
 ![GuiRenderLigatures 1](https://user-images.githubusercontent.com/11207308/108427755-a5650580-720b-11eb-8772-b21775653951.png)
 
 ### GuiScrollBar
-Renders an GUI scrollbar attached to the active buffer.  
+Renders a GUI scrollbar attached to the active buffer.  
 
 `:GuiScrollBar 0` (Default):  
 ![GuiScrollBar 0]()
@@ -146,18 +153,54 @@ Note, this feature renders **tabs**, and **not buffers**. The standard concept o
 
 ### GuiWindowOpacity
 
-Other
+Set the transparency of the current window. For example `:GuiWindowOpacity 0.8` to get some transparency, `:GuiWindowOpacity 1` to disable it.
+
 ### GuiAdaptiveStyleList
-### GuiDrop
-### GuiForeground
-### GuiLoaded
+
+List the avaiable styles that you can use with `:GuiAdaptiveStyle`.
+
 ### GuiMousehide
+
+Enable mouse hiding while typing. To enable mouse hiding you can use:
+
+```
+:call GuiMousehide(1) 
+```
+
 ### GuiShowContextMenu
-### GuiTreeviewHide
-### GuiTreeviewShow
-### GuiTreeviewToggle
+Display the context menu at the mouse position (it's not an option but more a command).
+
+### GuiTreeviewShow / GuiTreeviewHide / GuiTreeviewToggle
+Show and hide the tree view sidebar.
+
 ### GuiWindowFullScreen
+To make the current neovim-qt window fullscreen you can use 
+
+```
+:call GuiWindowFullScreen(1)
+```
+
+To get back to normal size you can use
+
+
+```
+:call GuiWindowFullScreen(0)
+```
+
+
 ### GuiWindowMaximized
+
+To maximise the current neovim-qt window you can use 
+
+```
+:call GuiWindowMaximized(1)
+```
+
+To get back to normal size you can use
+
+```
+:call GuiWindowMaximized(0)
+```
 
 ## Advanced Startup Configuration
 
