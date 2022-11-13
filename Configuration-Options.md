@@ -21,7 +21,28 @@ These options can be set anywhere, and do not require the Neovim Qt runtime. You
 Configure the cursor style (shape, color, blinking) for each mode. For more information see `:help guicursor`.
 
 ### guifont
-See `:help guifont`. 
+Set gui font using generic vim option. For more information see `:help guifont`.
+
+Neovim-qt support the following attributes: 
+
+```
+hXX - height is XX in points (can be floating-point)
+wXX - weight is XX
+b   - bold weight
+sb  - semibold weight
+l   - light weight
+i   - italic
+```
+
+Example:
+
+```
+:set guifont=Monospace:h12
+```
+
+To get an interactive window for font selection you can use `:set guifont=*`.
+
+See the related neovim-qt specific option `:GuiFont`.
 
 ### guifontwide
 Set fonts to use for double-width characters (the first font that can be loaded is used). See `:help guifontwide`.
@@ -77,6 +98,9 @@ To revert to the default style, call `:GuiAdaptiveStyle` with no arguments.
 
 `:GuiAdaptiveStyle Fusion`:  
 ![GuiAdaptiveStyle 1](https://user-images.githubusercontent.com/11207308/108420878-61b9ce00-7202-11eb-8050-8a3f6128399e.png)
+
+### GuiAdaptiveStyleList
+List the avaiable styles that you can use with `:GuiAdaptiveStyle`.
 
 ### GuiFont
 Change the font used by Neovim Qt.
@@ -154,10 +178,6 @@ Note, this feature renders **tabs**, and **not buffers**. The standard concept o
 ### GuiWindowOpacity
 
 Set the transparency of the current window. For example `:GuiWindowOpacity 0.8` to get some transparency, `:GuiWindowOpacity 1` to disable it.
-
-### GuiAdaptiveStyleList
-
-List the avaiable styles that you can use with `:GuiAdaptiveStyle`.
 
 ### GuiMousehide
 
